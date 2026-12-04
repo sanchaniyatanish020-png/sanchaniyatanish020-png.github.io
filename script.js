@@ -638,60 +638,77 @@ function initProjectModal() {
     const viewBtns = document.querySelectorAll(".quick-view-btn");
 
     const projectsData = {
-        library: {
-            title: "Library Management System",
-            category: "Full-Stack System",
-            status: "Completed across 3 Stacks",
-            description: "An enterprise-grade academic project created to manage book cataloging, user membership, loan tracking, reserves, and administrator dashboards across multiple technology approaches.",
+        parkpro: {
+            title: "ParkPro — Parking Management System",
+            category: "Full-Stack Web Application",
+            status: "Live Project",
+            description: "Built a full-stack parking management system that handles daily parking operations end to end, from walk-in entries and QR code scanning to customer balance ledgers (Khata).",
             stacks: [
-                { name: "ASP.NET Edition", desc: "C# backend with SQL Server database & Razor UI components." },
-                { name: "PHP & MySQL Edition", desc: "Classic LAMP stack architecture with relational database queries." },
-                { name: "MERN Stack Edition", desc: "Modern React SPA frontend, Node.js/Express REST APIs, and MongoDB database." }
+                { name: "Frontend", desc: "React.js and JavaScript" },
+                { name: "Backend", desc: "Node.js" },
+                { name: "Database", desc: "Database Integration for passes, customers, employees, and ledgers" }
             ],
             features: [
-                "Role-based authentication (Admin & User)",
-                "Book search, pagination & dynamic category filtering",
-                "Issue / Return tracking with automated fine calculation",
-                "User book reservation & request approval flow",
-                "Analytics dashboard for total books, active loans & overdue alerts"
+                "Parking pass creation and renewal",
+                "QR code scanning",
+                "Walk-in management",
+                "Customer balance ledger (Khata)",
+                "Customer and employee management",
+                "Reports and dashboard",
+                "Multilingual support"
+            ],
+            link: "https://github.com/sanchaniyatanish020-png"
+        },
+        library: {
+            title: "Library Management System",
+            category: "Academic Project",
+            status: "Completed",
+            description: "Created a library management application for college to streamline day-to-day library operations, including book tracking, issue/return workflows, and user management.",
+            stacks: [
+                { name: "Backend", desc: "ASP.NET and PHP" },
+                { name: "Frontend", desc: "HTML & CSS" },
+                { name: "Database", desc: "MySQL" }
+            ],
+            features: [
+                "Book management",
+                "User management",
+                "Book issue and return",
+                "Search functionality",
+                "Admin dashboard"
             ],
             link: "https://github.com/sanchaniyatanish020-png"
         },
         portfolio: {
-            title: "Personal Developer Portfolio",
+            title: "Personal Portfolio Website",
             category: "Frontend Web Application",
-            status: "Live & Active",
-            description: "A custom-built, responsive portfolio website featuring fluid ambient animations, theme switching (Light/Dark), real-time project searching, interactive CLI terminal, and clean semantic architecture.",
+            status: "Live",
+            description: "My personal portfolio website built with HTML, CSS, and vanilla JavaScript to share my education, skills, and projects.",
             stacks: [
-                { name: "Core Stack", desc: "HTML5, Vanilla CSS3 (Custom Glassmorphism), ES6+ JavaScript" },
-                { name: "Libraries", desc: "Font Awesome 6, Devicon, Google Fonts" }
+                { name: "Core Stack", desc: "HTML5, CSS3, Vanilla JavaScript" },
+                { name: "Icons & Fonts", desc: "Font Awesome 6, Devicon, Google Fonts" }
             ],
             features: [
-                "Interactive CLI terminal drawer with fun commands",
-                "Theme toggle with LocalStorage state persistence",
-                "Real-time IST Surat local time clock badge",
-                "1-Click Copy Email & Toast Notification feedback",
-                "Filterable project matrix and search bar"
+                "Light and dark theme toggle",
+                "Project search and category filters",
+                "Interactive terminal drawer",
+                "One-click email copy and contact form"
             ],
             link: "https://github.com/sanchaniyatanish020-png"
         },
         nehvisa: {
             title: "Nehvisa Holidays | Best Travel Agency in Surat | International Tour Packages",
-            category: "Web Application (React + Vite)",
-            status: "Completed & Live",
-            description: "A complete, live responsive travel agency web platform for Nehvisa Holidays built using React and Vite. Offers domestic and international tour packages, destination highlights, hotel & transport arrangements, and instant customer booking inquiry integration.",
+            category: "Live Client Project",
+            status: "Live",
+            description: "Developed and launched a live website for a travel agency in Surat to showcase its services, destinations, and contact information across desktop and mobile devices.",
             stacks: [
-                { name: "Frontend Framework", desc: "React with modular component architecture" },
-                { name: "Build Tool & Bundler", desc: "Vite (Fast Hot Module Replacement & optimized build)" },
-                { name: "Core Languages", desc: "JavaScript (ES6+), HTML5, CSS3" },
-                { name: "Deployment & Domain", desc: "Live custom production hosting at nehvisaholidays.com" }
+                { name: "Frontend", desc: "React.js, JavaScript, HTML, CSS" },
+                { name: "Hosting", desc: "Live at nehvisaholidays.com" }
             ],
             features: [
-                "Domestic & International tour packages showcase",
-                "Built with React and Vite for blazing-fast page loads and smooth navigation",
-                "Mobile-first responsive design tailored for fast mobile browsing",
-                "Direct WhatsApp inquiry and quick booking contact integration",
-                "Destination highlights, detailed itineraries, and travel consultation"
+                "Domestic and international tour packages showcase",
+                "Responsive layout for desktop and mobile devices",
+                "Destination highlights and travel services",
+                "Direct contact and inquiry options"
             ],
             liveUrl: "https://www.nehvisaholidays.com/",
             link: "https://github.com/sanchaniyatanish020-png"
@@ -868,10 +885,10 @@ function initTerminal() {
             case "projects":
             case "work":
                 resp.innerHTML = `
-<span class="highlight">🚀 Featured Projects:</span>
-  1. <span class="cmd-name">Library Management System</span> [ASP.NET | PHP/MySQL | MERN]
-  2. <span class="cmd-name">Personal Portfolio Website</span> [HTML, CSS, Vanilla JS]
-  3. <a href="https://www.nehvisaholidays.com/" target="_blank" class="term-link"><span class="cmd-name">Nehvisa Holidays</span></a> [Live Travel Platform - React, Vite, JS, HTML5, CSS3]
+<span class="highlight">Projects:</span>
+  1. <span class="cmd-name">ParkPro (Parking Management System)</span> [Live Project - React.js, Node.js, JS, DB]
+  2. <a href="https://www.nehvisaholidays.com/" target="_blank" class="term-link"><span class="cmd-name">Nehvisa Holidays</span></a> [Live Client Project - React.js, JS, HTML, CSS]
+  3. <span class="cmd-name">Library Management System</span> [Academic Project - ASP.NET, PHP, HTML, CSS, MySQL]
 `;
                 break;
 

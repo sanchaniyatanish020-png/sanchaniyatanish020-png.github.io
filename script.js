@@ -344,12 +344,12 @@ function initDynamicBackground() {
     let animationFrameId = null;
 
 
-    // Color palette for particles matching portfolio branding (Blue, Violet, Cyan, Indigo)
+    // Color palette for rising ember particles (Red, Crimson, Rose, Amber-Red)
     const colors = [
-        { r: 37, g: 99, b: 235 },   // Primary Blue (#2563eb)
-        { r: 124, g: 58, b: 237 },  // Violet (#7c3aed)
-        { r: 6, g: 182, b: 212 },   // Cyan (#06b6d4)
-        { r: 99, g: 102, b: 241 }   // Indigo (#6366f1)
+        { r: 239, g: 68, b: 68 },   // Red (#ef4444)
+        { r: 244, g: 63, b: 94 },   // Rose (#f43f5e)
+        { r: 220, g: 38, b: 38 },   // Crimson (#dc2626)
+        { r: 251, g: 113, b: 133 }  // Soft Coral Red (#fb7185)
     ];
 
     class Particle {
@@ -359,42 +359,41 @@ function initDynamicBackground() {
 
         reset(isInitial = false) {
             this.x = Math.random() * width;
-            this.y = isInitial ? Math.random() * height : (Math.random() < 0.5 ? -10 : height + 10);
-            
-            // Slow smooth vector velocity
-            const speed = Math.random() * 0.45 + 0.15;
-            const angle = Math.random() * Math.PI * 2;
-            this.vx = Math.cos(angle) * speed;
-            this.vy = Math.sin(angle) * speed;
+            this.y = isInitial ? Math.random() * height : height + 15;
 
-            this.radius = Math.random() * 2.2 + 1.2;
+            // Rising ember motion with gentle horizontal sway
+            this.vy = -(Math.random() * 0.7 + 0.25);
+            this.swayAngle = Math.random() * Math.PI * 2;
+            this.swaySpeed = Math.random() * 0.02 + 0.01;
+            this.swayAmp = Math.random() * 0.4 + 0.15;
+
+            this.radius = Math.random() * 2.5 + 1.0;
             this.baseRadius = this.radius;
-            
+
             this.color = colors[Math.floor(Math.random() * colors.length)];
-            this.alpha = Math.random() * 0.35 + 0.15;
+            this.alpha = Math.random() * 0.45 + 0.15;
             this.baseAlpha = this.alpha;
-            
+
             // Opacity pulsing parameters
             this.pulseAngle = Math.random() * Math.PI * 2;
-            this.pulseSpeed = Math.random() * 0.02 + 0.005;
+            this.pulseSpeed = Math.random() * 0.03 + 0.01;
         }
 
         update() {
-            // Pulse opacity
             this.pulseAngle += this.pulseSpeed;
-            this.alpha = this.baseAlpha + Math.sin(this.pulseAngle) * 0.1;
+            this.alpha = this.baseAlpha + Math.sin(this.pulseAngle) * 0.15;
 
-            // Move position
-            this.x += this.vx;
+            this.swayAngle += this.swaySpeed;
+            this.x += Math.sin(this.swayAngle) * this.swayAmp;
             this.y += this.vy;
 
             this.radius += (this.baseRadius - this.radius) * 0.08;
 
-            // Screen edge boundary wrapping
+            if (this.y < -20) {
+                this.reset(false);
+            }
             if (this.x < -20) this.x = width + 20;
             if (this.x > width + 20) this.x = -20;
-            if (this.y < -20) this.y = height + 20;
-            if (this.y > height + 20) this.y = -20;
         }
 
         draw() {
